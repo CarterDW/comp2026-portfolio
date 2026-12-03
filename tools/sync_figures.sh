@@ -15,6 +15,8 @@ $S/final_arc/plots/disk_thermal.png                   solar-system/img/disk_ther
 $S/final_arc/plots/collision_map.png                  solar-system/img/collision_map.png
 $S/final_arc/plots/collision_gallery.png              solar-system/img/collision_gallery.png
 $S/final_arc/plots/gr_mercury.png                     solar-system/img/gr_mercury.png
+$S/final_arc/plots/physics_ladder.png                 solar-system/img/physics_ladder.png
+$S/final_arc/plots/necessity_matrix.png               solar-system/img/necessity_matrix.png
 $S/rung6_terrestrial/plots/genealogy_seed7_pl200.png  solar-system/img/genealogy_seed7.png
 $S/rung6_terrestrial/plots/terrestrial_systems.png    solar-system/img/systems_embryos_only.png
 $S/rung6_terrestrial/plots/terrestrial_systems_pl200.png solar-system/img/systems_with_swarm.png

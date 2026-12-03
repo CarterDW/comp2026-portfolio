@@ -23,7 +23,7 @@
       <li><a href="#ledger">Ledger</a></li>
       <li><a href="#final-arc">Final arc</a></li>
       <li><a href="#open-problem">Open problem</a></li>
-      <li><a href="#next">Still running</a></li>
+      <li><a href="#next">Coming next</a></li>
     </ul>
   </div>
 </nav>
@@ -219,6 +219,26 @@
         conserved to round-off in every case.</figcaption>
     </figure>
 
+    <div class="step-head"><h3>The physics ladder and the removal test</h3><span class="chip done">step 5</span></div>
+    <figure class="fig">
+      <a class="zoom" href="img/physics_ladder.png"><img src="img/physics_ladder.png" alt="The physics ladder: one representative system per model, with scorecards" loading="lazy"></a>
+      <figcaption><b>The physics ladder.</b> One ingredient is added per row, over 20 Myr and 8 seeds each. Each row shows
+        the seed closest to its row's median; the faint dots are the other seven. The planetesimal swarm calms the orbits
+        (AMD 0.064 → 0.016) but leaves almost nothing inside 1.5 AU (0.07 Mearth). Giving the inner disk the Solar
+        System's mass puts it back (1.37 Mearth), and fragmentation changes little. The full model still misses in two
+        ways: its orbits are about 13× too excited (AMD 0.021 against 0.0016), and the Mars zone holds 1.1 Mearth
+        instead of 0.1, the "small Mars" problem.</figcaption>
+    </figure>
+    <figure class="fig">
+      <a class="zoom" href="img/necessity_matrix.png"><img src="img/necessity_matrix.png" alt="Necessity matrix: shift of each scorecard row when one ingredient is removed" loading="lazy"></a>
+      <figcaption><b>The necessity matrix.</b> Take one ingredient out of the full model at a time. Each cell is the
+        shift in units of the full model's seed-to-seed scatter, and a box marks |z| &gt; 2, the bar set before looking.
+        <b>The planetesimal swarm is needed:</b> without it there are more, bigger and more excited planets.
+        <b>So is the giant:</b> without it the orbits are 7× calmer, and the biggest planet is smaller and farther out.
+        <b>Fragmentation is decoration</b> for this scorecard, moving no row beyond the scatter. Stronger gas damping
+        changes nothing by 13 Myr. The weaker-damping runs didn't finish.</figcaption>
+    </figure>
+
     <div class="step-head"><h3>The real Solar System, with general relativity</h3><span class="chip done">step 6</span></div>
     <figure class="fig">
       <a class="zoom" href="img/gr_mercury.png"><img src="img/gr_mercury.png" alt="Mercury perihelion advance with and without GR; energy error over 1 Myr" loading="lazy"></a>
@@ -232,24 +252,23 @@
   <section id="open-problem">
     <h2>The open problem</h2>
     <div class="callout prose">
-      <p><b>No ingredient so far puts enough mass inside 1.5 AU.</b> Every run's largest planets sit at 1.7–2.8 AU,
-        where the Solar System has Mars and the asteroid belt. The hot disk was the physics attempt. A mass-matched
-        control, with the inner disk rescaled to hold the Solar System's mass, is running now. It asks whether the
-        disk is the only thing wrong, or whether the dynamics are too.</p>
+      <p><b>No ingredient puts enough mass inside 1.5 AU by itself.</b> In the Rung 6 runs the largest planets sit at
+        1.7–2.8 AU, where the Solar System has Mars and the asteroid belt. The hot disk was the physics attempt, and it
+        ends too soon to help. The mass-matched control answers the question: <b>with the Solar System's mass placed
+        inside 1.5 AU, the dynamics keep most of it</b> (1.1–1.4 Mearth of 1.87). So the disk was the main thing wrong.
+        What the dynamics still get wrong is the excitation (AMD ~13× too high) and Mars, which grows to an Earth mass
+        instead of a tenth of one.</p>
     </div>
   </section>
 
   <!-- ===================== STILL RUNNING ===================== -->
   <section id="next">
-    <h2>Still running</h2>
+    <h2>Coming next</h2>
     <ul class="todo-list prose">
-      <li><span class="chip running">step 5</span><div><b>The physics ladder and the removal test.</b> New runs with the
-        mass-matched disk and with fragmentation, then the full model with one ingredient removed at a time. The result is a
-        necessity matrix: which ingredient each scorecard row depends on.</div></li>
       <li><span class="chip next">step 7</span><div><b>The Lyapunov time.</b> How long the Solar System stays predictable
-        (about 5 Myr, Laskar 1989), measured with our integrator.</div></li>
+        (about 5 Myr, Laskar 1989), measured with our integrator. The runs are done; the analysis is next.</div></li>
       <li><span class="chip next">step 8</span><div><b>Our planets' long-term fate.</b> The simulated systems run to
-        100–200 Myr: are they stable, and how chaotic are they?</div></li>
+        100 Myr: are they stable, and how chaotic are they? Seven of 18 systems reached 100 Myr.</div></li>
     </ul>
   </section>
 
