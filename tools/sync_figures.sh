@@ -18,6 +18,7 @@ $S/final_arc/plots/gr_mercury.png                     solar-system/img/gr_mercur
 $S/final_arc/plots/physics_ladder.png                 solar-system/img/physics_ladder.png
 $S/final_arc/plots/necessity_matrix.png               solar-system/img/necessity_matrix.png
 $S/final_arc/plots/lyapunov_fan.png                   solar-system/img/lyapunov_fan.png
+$S/final_arc/plots/longterm_fate.png                  solar-system/img/longterm_fate.png
 $S/rung6_terrestrial/plots/genealogy_seed7_pl200.png  solar-system/img/genealogy_seed7.png
 $S/rung6_terrestrial/plots/terrestrial_systems.png    solar-system/img/systems_embryos_only.png
 $S/rung6_terrestrial/plots/terrestrial_systems_pl200.png solar-system/img/systems_with_swarm.png
