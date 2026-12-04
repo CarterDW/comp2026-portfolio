@@ -246,6 +246,20 @@
         gives 571.8″. The difference is <b>42.94″/century against GR's 42.98″</b>. Right: 10<sup>8</sup> steps over
         1 Myr, energy error bounded at ~4×10<sup>−8</sup> with no secular drift.</figcaption>
     </figure>
+
+    <div class="step-head"><h3>How long can we predict the planets?</h3><span class="chip done">step 7</span></div>
+    <figure class="fig">
+      <a class="zoom" href="img/lyapunov_fan.png"><img src="img/lyapunov_fan.png" alt="Separation of two copies of the Solar System, and the predictability horizon" loading="lazy"></a>
+      <figcaption><b>Two copies of the Solar System, one with Earth moved by δ,</b> run for 50 Myr with GR.
+        <b>Left:</b> for δ ≥ 10<sup>−9</sup> AU the copies drift apart along Earth's orbit, linearly in time. For
+        δ ≤ 10<sup>−10</sup> AU they all follow one curve set by floating-point round-off, not by δ.
+        <b>Middle:</b> the inner planets' eccentricity vectors, where Laskar (1989) found chaos with a 5 Myr
+        e-folding time. Over 10–50 Myr our separations grow more like a power of time (t<sup>1.4–2</sup>). Fitted as an
+        exponential, the e-folding time is about 15 Myr (13–20), or 8 Myr over 5–20 Myr, the same with the time step
+        halved (to 4%). We don't reproduce the 5 Myr Lyapunov time within 50 Myr.
+        <b>Right:</b> the predictability horizon. With Earth's position known to 15 m today (10<sup>−10</sup> AU), our
+        model loses it to 150,000 km within about 3 Myr.</figcaption>
+    </figure>
   </section>
 
   <!-- ===================== OPEN PROBLEM ===================== -->
@@ -265,8 +279,6 @@
   <section id="next">
     <h2>Coming next</h2>
     <ul class="todo-list prose">
-      <li><span class="chip next">step 7</span><div><b>The Lyapunov time.</b> How long the Solar System stays predictable
-        (about 5 Myr, Laskar 1989), measured with our integrator. The runs are done; the analysis is next.</div></li>
       <li><span class="chip next">step 8</span><div><b>Our planets' long-term fate.</b> The simulated systems run to
         100 Myr: are they stable, and how chaotic are they? Seven of 18 systems reached 100 Myr.</div></li>
     </ul>
