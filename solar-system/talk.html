@@ -59,6 +59,8 @@
     .arrow { color: #8fb2ff; }
     .close h2 { max-width: 26ch; }
     .close .say li { font-size: clamp(19px, 1.8vw, 30px); }
+    .close .say.cant { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1400px; gap: 1vh 3vw; margin-left: 1.1em; }
+    .close .say.cant li { font-size: clamp(16px, 1.3vw, 22px); }
     .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1vh; }
     .links a { border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; padding: 8px 16px; color: #eef2ff; font-size: 15px; }
     .links a:hover { border-color: #fff; text-decoration: none; }
@@ -114,15 +116,15 @@
       </figure>
     </div>
     <ul class="say">
-      <li>From a cold gas cloud to rocky planets, with our own gravity, gas and disk codes.</li>
-      <li>Not "can we make an Earth at 1 AU", but <b>which ingredients are we forced to add</b>, and which ones actually matter?</li>
+      <li>Starting with a cloud of cold gas and particles, all the way to the formation of rocky planets, made by turning on <b>new physics</b> each step of the way.</li>
+      <li>Every step I asked, <b>"what new physics is needed to make this more realistic?"</b>, and which new physics actually mattered?</li>
     </ul>
   </section>
 
   <!-- 2: the scale problem (~50 s) -->
   <section class="slide" id="scale" aria-label="The scale problem">
     <div class="kick">The scale problem</div>
-    <h2>No single simulation covers it, so it's a ladder of them</h2>
+    <h2>Done in 4 simulation steps</h2>
     <div class="stages">
       <figure><img src="img/beauty/collapse_hero_web.jpg" alt="A newborn star in its spinning disk"><figcaption><b>Cloud → star and disk</b><br>gas dynamics (SPH)</figcaption></figure>
       <figure><img src="img/beauty/ignition_hero_web.jpg" alt="A protostar fed by streams of gas"><figcaption><b>The star ignites</b><br>a one-zone protostar</figcaption></figure>
@@ -131,7 +133,7 @@
     </div>
     <ul class="say">
       <li>The problem spans about <b>10⁹</b> in size, in mass and in time, far more than one code can resolve.</li>
-      <li>Each stage hands its result to the next: <span class="arrow">cloud → star → giant → rocky planets → the next 100 Myr.</span></li>
+      <li>After one simulation stage is finished, I give its result to the next stage: <span class="arrow">cloud → star → giant → rocky planets → the next 100 Myr.</span></li>
     </ul>
   </section>
 
@@ -143,9 +145,9 @@
     </header>
     <figure class="plot"><img src="img/ledger_talk.png" alt="Six ledger panels: sinks, pebble accretion, two alphas, the surviving giant, and rocky planets without and with a planetesimal swarm"></figure>
     <ul class="say notes">
-      <li>A uniform cloud splits into <b>~4 stars</b> → sink particles and a centrally concentrated cloud.</li>
-      <li>Planet cores stall below <b>10 Earth masses</b> → pebble accretion. Then every giant migrates inward → a disk with separate alphas for accretion and turbulence. One <b>2.5 Jupiter-mass</b> giant survives at 6.1 AU.</li>
-      <li>Without a <b>swarm of planetesimals</b>, the rocky planets' orbits are 4× too excited.</li>
+      <li>If I don't use a centrally concentrated cloud and let particles sink into the star, the single uniform cloud turns into <b>about 4 stars, not one</b>.</li>
+      <li>Without <b>pebble accretion</b>, gas giant cores stop below 10 Earth masses and no giants form. After this, every giant moves in towards the center, so I need a disk with <b>separate alpha values</b> for accretion and turbulence. After these fixes, I get a single <b>~2.5 Jupiter-mass</b> giant at 6.1 AU.</li>
+      <li>I need a <b>swarm of planetesimals</b> so rocky orbits aren't extremely excited, and so there aren't a ton of planets formed.</li>
     </ul>
   </section>
 
@@ -153,12 +155,12 @@
   <section class="slide figslide" id="ladder" aria-label="The physics ladder">
     <header class="sh">
       <div class="kick">The physics ladder · 8 runs per row</div>
-      <h2>Add one ingredient per row and compare with the Solar System</h2>
+      <h2>Each row adds one piece of physics. The top row is our Solar System</h2>
     </header>
     <figure class="plot"><img src="img/physics_ladder.png" alt="One representative system per model, with scorecards"></figure>
     <ul class="say notes">
-      <li>The swarm calms the orbits, but leaves only <b>0.07 Earth masses</b> inside 1.5 AU. That was the open problem.</li>
-      <li>Give the inner disk the Solar System's mass and the dynamics <b>keep most of it: 1.1–1.4 of 1.87</b>.</li>
+      <li>With the planetesimal swarm, the orbits were calmer, but only a tiny amount of mass (<b>0.07 Earth masses</b>) was within 1.5 AU. I wasn't sure why.</li>
+      <li>If I give the inner disk the Solar System's mass, the dynamics actually <b>keep most of it</b> (about 0.6 Earth masses lost, of 1.87).</li>
       <li>So it was the <b>disk</b> that was wrong, not the dynamics.</li>
     </ul>
   </section>
@@ -166,15 +168,15 @@
   <!-- 5: the necessity matrix (~1 min) -->
   <section class="slide figslide" id="needs" aria-label="What a solar system needs">
     <header class="sh">
-      <div class="kick">The removal test</div>
+      <div class="kick">The removal test: take one piece of physics out</div>
       <h2>What does a solar system actually need?</h2>
     </header>
-    <figure class="plot"><img src="img/necessity_matrix.png" alt="Necessity matrix: the shift in each scorecard entry when one ingredient is removed"></figure>
+    <figure class="plot"><img src="img/necessity_matrix_talk.png" alt="What changes when one piece of physics is removed: rows are the removals, columns the numbers compared with the Solar System"></figure>
     <ul class="say notes">
-      <li>Take one ingredient out at a time. A box means the change beats <b>twice the seed-to-seed scatter</b>, a bar set before looking.</li>
-      <li><b>Needed:</b> the planetesimal swarm and the giant planet.</li>
-      <li><b>Decoration:</b> collisional fragmentation moves nothing.</li>
-    </ul>
+      <li><b>Rows:</b> the full model with one piece of physics removed. <b>Columns:</b> the numbers we compare with the Solar System.</li>
+      <li><b>Each square:</b> how much that number changed. Orange went up, blue went down. A <b>box</b> means it changed by more than twice the normal run-to-run variation.</li>
+      <li><b>Needed</b> (rows with boxes): the planetesimal swarm and the giant planet. <b>Barely matters:</b> fragmentation in collisions.</li>
+          </ul>
   </section>
 
   <!-- 6: after formation (~1 min) -->
@@ -185,7 +187,7 @@
     </header>
     <figure class="plot"><img src="img/longterm_fate.png" alt="AMD and planet count of 18 systems from 20 to 120 Myr"></figure>
     <ul class="say notes">
-      <li><b>17 of 18</b> lose planets after formation and settle to <b>2–4</b>, closer to the Solar System's four.</li>
+      <li><b>17 of 18 simulations</b> lose planets after formation and settle to <b>2–4</b>, closer to the Solar System's four.</li>
       <li>But their orbits stay about <b>10× too excited</b>: only one ends within 2× of ours.</li>
     </ul>
   </section>
@@ -193,14 +195,14 @@
   <!-- 7: predictability (~45 s) -->
   <section class="slide figslide" id="predict" aria-label="How far ahead can we predict">
     <header class="sh">
-      <div class="kick">The real Solar System, with general relativity</div>
-      <h2>How far ahead can we predict the planets?</h2>
+      <div class="kick">Our real Solar System</div>
+      <h2>How far into the future can we predict the planets?</h2>
     </header>
-    <figure class="plot"><img src="img/lyapunov_fan.png" alt="Separation of two copies of the Solar System, and the predictability horizon"></figure>
+    <figure class="plot"><img src="img/lyapunov_talk.png" alt="How far apart the two Earths drift over 50 million years, for nudges of 15 m, 1.5 km and 150 km"></figure>
     <ul class="say notes">
-      <li>The check first: Mercury's perihelion advances <b>42.94″ per century</b> from relativity (Einstein: 42.98″).</li>
-      <li>Move Earth by <b>15 m</b> and the model has lost it by 150,000 km within about <b>3 Myr</b>.</li>
-      <li>Honestly: we don't reproduce Laskar's 5 Myr Lyapunov time. Our copies drift apart more slowly over 50 Myr.</li>
+      <li><b>First, a check that the code is right:</b> it gets the small extra turn of Mercury's orbit that Einstein's relativity adds (42.94″ per century; relativity predicts 42.98″).</li>
+      <li><b>Then two copies</b> of the real Solar System, one with Earth nudged by just <b>15 m</b>. After about <b>3 million years</b> the copies disagree on where Earth is by 150,000 km: past that, we can't predict it.</li>
+      <li>The published estimate says small errors grow 10× every ~11 million years (Laskar 1989). Ours grow more slowly than that, which we haven't explained yet.</li>
     </ul>
   </section>
 
@@ -209,7 +211,17 @@
     <div class="kick">The answer</div>
     <h2>A solar system needs a giant, a swarm of small bodies, and enough mass in the inner disk</h2>
     <ul class="say">
-      <li>What we still can't get: <b>a small Mars</b> and orbits <b>as calm as ours</b>.</li>
+      <li><b>What we still can't get:</b></li>
+    </ul>
+    <ul class="say cant">
+      <li><b>A small Mars:</b> our Mars zone holds about 10× too much mass.</li>
+      <li><b>Orbits as calm as ours:</b> about 10× too excited.</li>
+      <li><b>Enough rock in the inner disk on its own:</b> we had to put it there by hand.</li>
+      <li><b>Earth and Venus as the biggest planets:</b> our largest sits near 1.8 AU, not 1 AU.</li>
+      <li><b>Systems that stay put:</b> 17 of 18 keep losing planets for 100 Myr.</li>
+      <li><b>The published chaos timescale</b> for the real Solar System.</li>
+    </ul>
+    <ul class="say">
       <li>Questions?</li>
     </ul>
     <div class="links">
