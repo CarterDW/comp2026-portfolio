@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- LAUNCH: delete this line on every page to let search engines list the site -->
+  <meta name="robots" content="noindex">
+  <title>Solar System Talk</title>
+  <meta name="description" content="The solar system formation project as a 6-minute talk: one screen per point, arrow keys to move.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    /* Talk view: one full screen per point, scroll-snapped; the figures and wording follow
+       Solar_System_Talk_Outline.md. Always dark, like the rest of the site (body.space). */
+    html { scroll-snap-type: y mandatory; scroll-behavior: smooth; scroll-padding-top: 0; }
+    body.talk { font-size: 18px; }
+    .slide {
+      min-height: 100vh; scroll-snap-align: start;
+      display: flex; flex-direction: column; justify-content: center; gap: 2.2vh;
+      padding: 5vh max(4vw, 16px) 7vh;
+    }
+    .slide h2 {
+      font: 600 clamp(28px, 3.4vw, 50px)/1.15 var(--serif); margin: 0; color: #f3f5fc;
+      text-wrap: balance; max-width: 30ch;
+    }
+    .slide .kick { font: 500 clamp(13px, 1vw, 16px)/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #a9c1ff; }
+    .say { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.2vh; max-width: 68ch; }
+    .say li { font-size: clamp(17px, 1.45vw, 25px); line-height: 1.42; color: #dfe5f7; padding-left: 1.1em; position: relative; }
+    .say li::before { content: ""; position: absolute; left: 0; top: .62em; width: .42em; height: .42em; border-radius: 50%; background: #8fb2ff; }
+    .say b { color: #fff; font-weight: 600; }
+    .body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3vw; align-items: center; }
+    .body.stack { grid-template-columns: 1fr; }
+    .plot { margin: 0; background: #fff; border-radius: 10px; padding: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, .45); }
+    .plot img { width: 100%; max-height: 70vh; object-fit: contain; }
+    .body.stack .plot img { max-height: 58vh; }
+    .movies { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; }
+    .movies figure, .stages figure { margin: 0; }
+    .movies video { width: 100%; max-height: 52vh; object-fit: cover; border-radius: 10px; background: #05060c; display: block; }
+    .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4vw; align-items: start; }
+    .stages img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #05060c; }
+    .stages figcaption, .movies figcaption { margin-top: 8px; font-size: clamp(13px, 1vw, 17px); color: #b9c3e6; }
+    .stages figcaption b, .movies figcaption b { color: #fff; font-weight: 600; }
+    .arrow { color: #8fb2ff; }
+    .close h2 { max-width: 26ch; }
+    .close .say li { font-size: clamp(19px, 1.8vw, 30px); }
+    .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1vh; }
+    .links a { border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; padding: 8px 16px; color: #eef2ff; font-size: 15px; }
+    .links a:hover { border-color: #fff; text-decoration: none; }
+    /* the counter and the controls, kept clear of a phone's safe areas */
+    .hud {
+      position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px));
+      display: flex; gap: 10px; align-items: center; font: 500 14px/1 var(--sans); color: #9ea7c4; z-index: 5;
+    }
+    .hud button {
+      font: inherit; color: #dfe5f7; background: rgba(17, 26, 51, .8); border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 8px; width: 34px; height: 30px; cursor: pointer;
+    }
+    .hud button:hover { border-color: #fff; }
+    .hud button:focus-visible, .links a:focus-visible { outline: 2px solid #8fb2ff; outline-offset: 2px; }
+    #clock { min-width: 4ch; text-align: right; color: #f0cf84; }
+    .help { position: fixed; left: max(18px, env(safe-area-inset-left, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); font-size: 13px; color: #6f7898; }
+    @media (max-width: 900px) {
+      .body { grid-template-columns: 1fr; }
+      .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .movies { grid-template-columns: 1fr; }
+      .help { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body class="space talk">
+
+<main>
+
+  <!-- 1: the question (~40 s) -->
+  <section class="slide" id="question" aria-label="The question">
+    <div class="kick">Solar system formation · Carter Williams</div>
+    <h2>What physics does a simulation need before it makes a believable solar system?</h2>
+    <div class="movies">
+      <figure>
+        <video src="img/beauty/collapse.mp4" poster="img/beauty/collapse_poster.jpg" muted loop playsinline preload="auto"></video>
+        <figcaption><b>A gas cloud collapses</b> into a star and a spinning disk.</figcaption>
+      </figure>
+      <figure>
+        <video src="img/beauty/orrery.mp4" poster="img/beauty/orrery_poster.jpg" muted loop playsinline preload="metadata"></video>
+        <figcaption><b>Rocky planets assemble</b> from embryos over 20 Myr.</figcaption>
+      </figure>
+    </div>
+    <ul class="say">
+      <li>From a cold gas cloud to rocky planets, with our own gravity, gas and disk codes.</li>
+      <li>Not "can we make an Earth at 1 AU", but <b>which ingredients are we forced to add</b>, and which ones actually matter?</li>
+    </ul>
+  </section>
+
+  <!-- 2: the scale problem (~50 s) -->
+  <section class="slide" id="scale" aria-label="The scale problem">
+    <div class="kick">The scale problem</div>
+    <h2>No single simulation covers it, so it's a ladder of them</h2>
+    <div class="stages">
+      <figure><img src="img/beauty/collapse_hero_web.jpg" alt="A newborn star in its spinning disk"><figcaption><b>Cloud → star and disk</b><br>gas dynamics (SPH)</figcaption></figure>
+      <figure><img src="img/beauty/ignition_hero_web.jpg" alt="A protostar fed by streams of gas"><figcaption><b>The star ignites</b><br>a one-zone protostar</figcaption></figure>
+      <figure><img src="img/beauty/formation_hero_web.jpg" alt="A giant planet opening a gap in the disk"><figcaption><b>A giant planet forms</b><br>pebbles, a disk, migration</figcaption></figure>
+      <figure><img src="img/beauty/orrery_hero_web.jpg" alt="The finished system of rocky planets"><figcaption><b>Rocky planets assemble</b><br>N-body, 20 Myr</figcaption></figure>
+    </div>
+    <ul class="say">
+      <li>The problem spans about <b>10⁹</b> in size, in mass and in time, far more than one code can resolve.</li>
+      <li>Each stage hands its result to the next: <span class="arrow">cloud → star → giant → rocky planets → the next 100 Myr.</span></li>
+    </ul>
+  </section>
+
+  <!-- 3: the ledger (~1 min) -->
+  <section class="slide" id="ledger" aria-label="The ledger">
+    <div class="kick">The ledger</div>
+    <h2>Every ingredient is there because the simpler model failed</h2>
+    <div class="body">
+      <figure class="plot"><img src="img/ledger.png" alt="The ledger: one before/after panel per ingredient"></figure>
+      <ul class="say">
+        <li>A uniform cloud splits into <b>~4 stars</b> → sink particles and a centrally concentrated cloud.</li>
+        <li>Planet cores stall below <b>10 Earth masses</b> → pebble accretion. Then every giant migrates inward → a disk with separate alphas for accretion and turbulence. One <b>2.5 Jupiter-mass</b> giant survives at 6.1 AU.</li>
+        <li>Without a <b>swarm of planetesimals</b>, the rocky planets' orbits are 4× too excited.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4: the physics ladder (~1 min 15 s) -->
+  <section class="slide" id="ladder" aria-label="The physics ladder">
+    <div class="kick">The physics ladder · 8 runs per row</div>
+    <h2>Add one ingredient per row and compare with the Solar System</h2>
+    <div class="body">
+      <figure class="plot"><img src="img/physics_ladder.png" alt="One representative system per model, with scorecards"></figure>
+      <ul class="say">
+        <li>The swarm calms the orbits, but leaves only <b>0.07 Earth masses</b> inside 1.5 AU. That was the open problem.</li>
+        <li>Give the inner disk the Solar System's mass and the dynamics <b>keep most of it: 1.1–1.4 of 1.87</b>.</li>
+        <li>So it was the <b>disk</b> that was wrong, not the dynamics.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5: the necessity matrix (~1 min) -->
+  <section class="slide" id="needs" aria-label="What a solar system needs">
+    <div class="kick">The removal test</div>
+    <h2>What does a solar system actually need?</h2>
+    <div class="body">
+      <figure class="plot"><img src="img/necessity_matrix.png" alt="Necessity matrix: the shift in each scorecard entry when one ingredient is removed"></figure>
+      <ul class="say">
+        <li>Take one ingredient out at a time. A box means the change beats <b>twice the seed-to-seed scatter</b>, a bar set before looking.</li>
+        <li><b>Needed:</b> the planetesimal swarm and the giant planet.</li>
+        <li><b>Decoration:</b> collisional fragmentation moves nothing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6: after formation (~1 min) -->
+  <section class="slide" id="after" aria-label="After formation">
+    <div class="kick">The next 100 Myr</div>
+    <h2>The finished systems aren't stable</h2>
+    <div class="body stack">
+      <figure class="plot"><img src="img/longterm_fate.png" alt="AMD and planet count of 18 systems from 20 to 120 Myr"></figure>
+      <ul class="say">
+        <li><b>17 of 18</b> lose planets after formation and settle to <b>2–4</b>, closer to the Solar System's four.</li>
+        <li>But their orbits stay about <b>10× too excited</b>: only one ends within 2× of ours.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7: predictability (~45 s) -->
+  <section class="slide" id="predict" aria-label="How far ahead can we predict">
+    <div class="kick">The real Solar System, with general relativity</div>
+    <h2>How far ahead can we predict the planets?</h2>
+    <div class="body stack">
+      <figure class="plot"><img src="img/lyapunov_fan.png" alt="Separation of two copies of the Solar System, and the predictability horizon"></figure>
+      <ul class="say">
+        <li>The check first: Mercury's perihelion advances <b>42.94″ per century</b> from relativity (Einstein: 42.98″).</li>
+        <li>Move Earth by <b>15 m</b> and the model has lost it by 150,000 km within about <b>3 Myr</b>.</li>
+        <li>Honestly: we don't reproduce Laskar's 5 Myr Lyapunov time. Our copies drift apart more slowly over 50 Myr.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- close (~20 s), then questions -->
+  <section class="slide close" id="close" aria-label="Summary and questions">
+    <div class="kick">The answer</div>
+    <h2>A solar system needs a giant, a swarm of small bodies, and enough mass in the inner disk</h2>
+    <ul class="say">
+      <li>What we still can't get: <b>a small Mars</b> and orbits <b>as calm as ours</b>.</li>
+      <li>Questions?</li>
+    </ul>
+    <div class="links">
+      <a href="./">The full project page</a>
+      <a href="../">Portfolio</a>
+    </div>
+  </section>
+
+</main>
+
+<div class="help">← → or space to move · T for a timer</div>
+<div class="hud" aria-label="Slide controls">
+  <span id="clock" hidden>0:00</span>
+  <button type="button" id="prev" aria-label="Previous screen">‹</button>
+  <span id="count">1 / 8</span>
+  <button type="button" id="next" aria-label="Next screen">›</button>
+</div>
+
+<script>
+  // Arrow keys, space and page keys move one screen; the counter follows the scroll position, so
+  // scrolling by hand works too. Videos play only while their screen is on view. T toggles a timer.
+  const slides = [...document.querySelectorAll(".slide")];
+  const count = document.getElementById("count");
+  let current = 0;
+  const go = i => {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides[current].scrollIntoView({ block: "start" });
+  };
+  const seen = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const i = slides.indexOf(e.target);
+      if (e.isIntersecting && e.intersectionRatio > 0.55) {
+        current = i;
+        count.textContent = `${i + 1} / ${slides.length}`;
+        history.replaceState(null, "", `#${e.target.id}`);
+      }
+      for (const v of e.target.querySelectorAll("video")) {
+        if (e.isIntersecting && e.intersectionRatio > 0.3) v.play().catch(() => {});   // muted: allowed to autoplay
+        else v.pause();
+      }
+    }
+  }, { threshold: [0, 0.3, 0.55, 0.8] });
+  slides.forEach(s => seen.observe(s));
+
+  document.addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(current + 1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(current - 1); }
+    else if (e.key === "Home") { e.preventDefault(); go(0); }
+    else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
+    else if (e.key === "t" || e.key === "T") toggleClock();
+  });
+  document.getElementById("next").addEventListener("click", () => go(current + 1));
+  document.getElementById("prev").addEventListener("click", () => go(current - 1));
+
+  const clock = document.getElementById("clock");
+  let t0 = null, tick = null;
+  function toggleClock() {
+    if (tick) { clearInterval(tick); tick = null; clock.hidden = true; return; }
+    t0 = Date.now(); clock.hidden = false; clock.textContent = "0:00";
+    tick = setInterval(() => {
+      const s = Math.floor((Date.now() - t0) / 1000);
+      clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }, 1000);
+  }
+
+  const start = slides.findIndex(s => `#${s.id}` === location.hash);
+  if (start > 0) go(start);
+</script>
+</body>
+</html>
