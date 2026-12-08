@@ -11,6 +11,7 @@ while read -r from to; do
   cp "$SRC/$from" "$DST/$to"
 done <<LIST
 $S/final_arc/plots/ledger.png                         solar-system/img/ledger.png
+$S/final_arc/plots/ledger_talk.png                    solar-system/img/ledger_talk.png
 $S/final_arc/plots/disk_thermal.png                   solar-system/img/disk_thermal.png
 $S/final_arc/plots/collision_map.png                  solar-system/img/collision_map.png
 $S/final_arc/plots/collision_gallery.png              solar-system/img/collision_gallery.png

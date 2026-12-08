@@ -13,33 +13,47 @@
   <link rel="stylesheet" href="/assets/style.css">
   <style>
     /* Talk view: one full screen per point, scroll-snapped; the figures and wording follow
-       Solar_System_Talk_Outline.md. Always dark, like the rest of the site (body.space). */
+       Solar_System_Talk_Outline.md. Always dark, like the rest of the site (body.space).
+       The science screens are exactly one screen tall: a one-line header, the figure taking all the space left,
+       and a compact row of notes. Click a figure to see it full screen. */
     html { scroll-snap-type: y mandatory; scroll-behavior: smooth; scroll-padding-top: 0; }
     body.talk { font-size: 18px; }
+    body.talk main { max-width: none; margin: 0; padding: 0; }          /* the site's reading column is too narrow */
     .slide {
       min-height: 100vh; scroll-snap-align: start;
       display: flex; flex-direction: column; justify-content: center; gap: 2.2vh;
-      padding: 5vh max(4vw, 16px) 7vh;
+      padding: 4vh max(4vw, 16px) 7vh;
     }
     .slide h2 {
-      font: 600 clamp(28px, 3.4vw, 50px)/1.15 var(--serif); margin: 0; color: #f3f5fc;
-      text-wrap: balance; max-width: 30ch;
+      font: 600 clamp(26px, 3vw, 46px)/1.15 var(--serif); margin: 0; padding: 0; border: 0; color: #f3f5fc;
+      text-wrap: balance; max-width: 34ch;
     }
-    .slide .kick { font: 500 clamp(13px, 1vw, 16px)/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #a9c1ff; }
-    .say { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.2vh; max-width: 68ch; }
+    .slide .kick { font: 500 clamp(12px, .95vw, 15px)/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #a9c1ff; }
+    .say { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.2vh; max-width: 70ch; }
     .say li { font-size: clamp(17px, 1.45vw, 25px); line-height: 1.42; color: #dfe5f7; padding-left: 1.1em; position: relative; }
     .say li::before { content: ""; position: absolute; left: 0; top: .62em; width: .42em; height: .42em; border-radius: 50%; background: #8fb2ff; }
     .say b { color: #fff; font-weight: 600; }
-    .body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3vw; align-items: center; }
-    .body.stack { grid-template-columns: 1fr; }
-    .plot { margin: 0; background: #fff; border-radius: 10px; padding: 8px; box-shadow: 0 8px 40px rgba(0, 0, 0, .45); }
-    .plot img { width: 100%; max-height: 70vh; object-fit: contain; }
-    .body.stack .plot img { max-height: 58vh; }
-    .movies { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; }
+
+    /* the figure screens */
+    .figslide {
+      height: 100vh; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1.6vh;
+      padding: 4.2vh max(2vw, 16px) 6.5vh;
+    }
+    .sh { display: flex; align-items: baseline; gap: 1.4vw; flex-wrap: wrap; }
+    .figslide h2 { font-size: clamp(22px, 2.2vw, 36px); max-width: none; }
+    .plot { margin: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+    .plot img {
+      max-width: 100%; max-height: 100%; width: auto; height: auto; background: #fff; border-radius: 8px; padding: 6px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, .45); cursor: zoom-in;
+    }
+    .notes { max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22ch), 1fr)); gap: 1vh 2.4vw; }
+    .notes li { font-size: clamp(15px, 1.12vw, 20px); line-height: 1.38; }
+
+    .movies { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; max-width: 1500px; }
     .movies figure, .stages figure { margin: 0; }
-    .movies video { width: 100%; max-height: 52vh; object-fit: cover; border-radius: 10px; background: #05060c; display: block; }
+    .movies video { width: 100%; max-height: 46vh; object-fit: contain; border-radius: 10px; background: #05060c; display: block; }
     .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4vw; align-items: start; }
-    .stages img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #05060c; }
+    .stages img { width: 100%; aspect-ratio: 1; max-height: 48vh; object-fit: cover; border-radius: 10px; background: #05060c; cursor: zoom-in; }
     .stages figcaption, .movies figcaption { margin-top: 8px; font-size: clamp(13px, 1vw, 17px); color: #b9c3e6; }
     .stages figcaption b, .movies figcaption b { color: #fff; font-weight: 600; }
     .arrow { color: #8fb2ff; }
@@ -48,9 +62,20 @@
     .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1vh; }
     .links a { border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; padding: 8px 16px; color: #eef2ff; font-size: 15px; }
     .links a:hover { border-color: #fff; text-decoration: none; }
+
+    /* full-screen view of one figure */
+    #zoom {
+      position: fixed; inset: 0; z-index: 20; background: rgba(5, 6, 12, .97); display: flex; align-items: center;
+      justify-content: center; padding: max(1.5vh, env(safe-area-inset-top, 0px)) max(1vw, env(safe-area-inset-right, 0px))
+      max(1.5vh, env(safe-area-inset-bottom, 0px)) max(1vw, env(safe-area-inset-left, 0px)); cursor: zoom-out;
+    }
+    #zoom[hidden] { display: none; }
+    #zoom img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 6px; padding: 6px; }
+    #zoom img.photo { background: #05060c; padding: 0; }
+
     /* the counter and the controls, kept clear of a phone's safe areas */
     .hud {
-      position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px));
+      position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px));
       display: flex; gap: 10px; align-items: center; font: 500 14px/1 var(--sans); color: #9ea7c4; z-index: 5;
     }
     .hud button {
@@ -60,9 +85,9 @@
     .hud button:hover { border-color: #fff; }
     .hud button:focus-visible, .links a:focus-visible { outline: 2px solid #8fb2ff; outline-offset: 2px; }
     #clock { min-width: 4ch; text-align: right; color: #f0cf84; }
-    .help { position: fixed; left: max(18px, env(safe-area-inset-left, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); font-size: 13px; color: #6f7898; }
+    .help { position: fixed; left: max(18px, env(safe-area-inset-left, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); font-size: 13px; color: #6f7898; }
     @media (max-width: 900px) {
-      .body { grid-template-columns: 1fr; }
+      .figslide { height: auto; min-height: 100vh; }
       .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .movies { grid-template-columns: 1fr; }
       .help { display: none; }
@@ -111,72 +136,72 @@
   </section>
 
   <!-- 3: the ledger (~1 min) -->
-  <section class="slide" id="ledger" aria-label="The ledger">
-    <div class="kick">The ledger</div>
-    <h2>Every ingredient is there because the simpler model failed</h2>
-    <div class="body">
-      <figure class="plot"><img src="img/ledger.png" alt="The ledger: one before/after panel per ingredient"></figure>
-      <ul class="say">
-        <li>A uniform cloud splits into <b>~4 stars</b> → sink particles and a centrally concentrated cloud.</li>
-        <li>Planet cores stall below <b>10 Earth masses</b> → pebble accretion. Then every giant migrates inward → a disk with separate alphas for accretion and turbulence. One <b>2.5 Jupiter-mass</b> giant survives at 6.1 AU.</li>
-        <li>Without a <b>swarm of planetesimals</b>, the rocky planets' orbits are 4× too excited.</li>
-      </ul>
-    </div>
+  <section class="slide figslide" id="ledger" aria-label="The ledger">
+    <header class="sh">
+      <div class="kick">The ledger</div>
+      <h2>Every ingredient is there because the simpler model failed</h2>
+    </header>
+    <figure class="plot"><img src="img/ledger_talk.png" alt="Six ledger panels: sinks, pebble accretion, two alphas, the surviving giant, and rocky planets without and with a planetesimal swarm"></figure>
+    <ul class="say notes">
+      <li>A uniform cloud splits into <b>~4 stars</b> → sink particles and a centrally concentrated cloud.</li>
+      <li>Planet cores stall below <b>10 Earth masses</b> → pebble accretion. Then every giant migrates inward → a disk with separate alphas for accretion and turbulence. One <b>2.5 Jupiter-mass</b> giant survives at 6.1 AU.</li>
+      <li>Without a <b>swarm of planetesimals</b>, the rocky planets' orbits are 4× too excited.</li>
+    </ul>
   </section>
 
   <!-- 4: the physics ladder (~1 min 15 s) -->
-  <section class="slide" id="ladder" aria-label="The physics ladder">
-    <div class="kick">The physics ladder · 8 runs per row</div>
-    <h2>Add one ingredient per row and compare with the Solar System</h2>
-    <div class="body">
-      <figure class="plot"><img src="img/physics_ladder.png" alt="One representative system per model, with scorecards"></figure>
-      <ul class="say">
-        <li>The swarm calms the orbits, but leaves only <b>0.07 Earth masses</b> inside 1.5 AU. That was the open problem.</li>
-        <li>Give the inner disk the Solar System's mass and the dynamics <b>keep most of it: 1.1–1.4 of 1.87</b>.</li>
-        <li>So it was the <b>disk</b> that was wrong, not the dynamics.</li>
-      </ul>
-    </div>
+  <section class="slide figslide" id="ladder" aria-label="The physics ladder">
+    <header class="sh">
+      <div class="kick">The physics ladder · 8 runs per row</div>
+      <h2>Add one ingredient per row and compare with the Solar System</h2>
+    </header>
+    <figure class="plot"><img src="img/physics_ladder.png" alt="One representative system per model, with scorecards"></figure>
+    <ul class="say notes">
+      <li>The swarm calms the orbits, but leaves only <b>0.07 Earth masses</b> inside 1.5 AU. That was the open problem.</li>
+      <li>Give the inner disk the Solar System's mass and the dynamics <b>keep most of it: 1.1–1.4 of 1.87</b>.</li>
+      <li>So it was the <b>disk</b> that was wrong, not the dynamics.</li>
+    </ul>
   </section>
 
   <!-- 5: the necessity matrix (~1 min) -->
-  <section class="slide" id="needs" aria-label="What a solar system needs">
-    <div class="kick">The removal test</div>
-    <h2>What does a solar system actually need?</h2>
-    <div class="body">
-      <figure class="plot"><img src="img/necessity_matrix.png" alt="Necessity matrix: the shift in each scorecard entry when one ingredient is removed"></figure>
-      <ul class="say">
-        <li>Take one ingredient out at a time. A box means the change beats <b>twice the seed-to-seed scatter</b>, a bar set before looking.</li>
-        <li><b>Needed:</b> the planetesimal swarm and the giant planet.</li>
-        <li><b>Decoration:</b> collisional fragmentation moves nothing.</li>
-      </ul>
-    </div>
+  <section class="slide figslide" id="needs" aria-label="What a solar system needs">
+    <header class="sh">
+      <div class="kick">The removal test</div>
+      <h2>What does a solar system actually need?</h2>
+    </header>
+    <figure class="plot"><img src="img/necessity_matrix.png" alt="Necessity matrix: the shift in each scorecard entry when one ingredient is removed"></figure>
+    <ul class="say notes">
+      <li>Take one ingredient out at a time. A box means the change beats <b>twice the seed-to-seed scatter</b>, a bar set before looking.</li>
+      <li><b>Needed:</b> the planetesimal swarm and the giant planet.</li>
+      <li><b>Decoration:</b> collisional fragmentation moves nothing.</li>
+    </ul>
   </section>
 
   <!-- 6: after formation (~1 min) -->
-  <section class="slide" id="after" aria-label="After formation">
-    <div class="kick">The next 100 Myr</div>
-    <h2>The finished systems aren't stable</h2>
-    <div class="body stack">
-      <figure class="plot"><img src="img/longterm_fate.png" alt="AMD and planet count of 18 systems from 20 to 120 Myr"></figure>
-      <ul class="say">
-        <li><b>17 of 18</b> lose planets after formation and settle to <b>2–4</b>, closer to the Solar System's four.</li>
-        <li>But their orbits stay about <b>10× too excited</b>: only one ends within 2× of ours.</li>
-      </ul>
-    </div>
+  <section class="slide figslide" id="after" aria-label="After formation">
+    <header class="sh">
+      <div class="kick">The next 100 Myr</div>
+      <h2>The finished systems aren't stable</h2>
+    </header>
+    <figure class="plot"><img src="img/longterm_fate.png" alt="AMD and planet count of 18 systems from 20 to 120 Myr"></figure>
+    <ul class="say notes">
+      <li><b>17 of 18</b> lose planets after formation and settle to <b>2–4</b>, closer to the Solar System's four.</li>
+      <li>But their orbits stay about <b>10× too excited</b>: only one ends within 2× of ours.</li>
+    </ul>
   </section>
 
   <!-- 7: predictability (~45 s) -->
-  <section class="slide" id="predict" aria-label="How far ahead can we predict">
-    <div class="kick">The real Solar System, with general relativity</div>
-    <h2>How far ahead can we predict the planets?</h2>
-    <div class="body stack">
-      <figure class="plot"><img src="img/lyapunov_fan.png" alt="Separation of two copies of the Solar System, and the predictability horizon"></figure>
-      <ul class="say">
-        <li>The check first: Mercury's perihelion advances <b>42.94″ per century</b> from relativity (Einstein: 42.98″).</li>
-        <li>Move Earth by <b>15 m</b> and the model has lost it by 150,000 km within about <b>3 Myr</b>.</li>
-        <li>Honestly: we don't reproduce Laskar's 5 Myr Lyapunov time. Our copies drift apart more slowly over 50 Myr.</li>
-      </ul>
-    </div>
+  <section class="slide figslide" id="predict" aria-label="How far ahead can we predict">
+    <header class="sh">
+      <div class="kick">The real Solar System, with general relativity</div>
+      <h2>How far ahead can we predict the planets?</h2>
+    </header>
+    <figure class="plot"><img src="img/lyapunov_fan.png" alt="Separation of two copies of the Solar System, and the predictability horizon"></figure>
+    <ul class="say notes">
+      <li>The check first: Mercury's perihelion advances <b>42.94″ per century</b> from relativity (Einstein: 42.98″).</li>
+      <li>Move Earth by <b>15 m</b> and the model has lost it by 150,000 km within about <b>3 Myr</b>.</li>
+      <li>Honestly: we don't reproduce Laskar's 5 Myr Lyapunov time. Our copies drift apart more slowly over 50 Myr.</li>
+    </ul>
   </section>
 
   <!-- close (~20 s), then questions -->
@@ -195,7 +220,8 @@
 
 </main>
 
-<div class="help">← → or space to move · T for a timer</div>
+<div class="help">← → or space to move · click a figure to enlarge · T for a timer</div>
+<div id="zoom" hidden><img alt=""></div>
 <div class="hud" aria-label="Slide controls">
   <span id="clock" hidden>0:00</span>
   <button type="button" id="prev" aria-label="Previous screen">‹</button>
@@ -229,8 +255,19 @@
   }, { threshold: [0, 0.3, 0.55, 0.8] });
   slides.forEach(s => seen.observe(s));
 
+  // click a figure (or a still) for a full-screen view; click again or press Esc to return
+  const zoom = document.getElementById("zoom"), zimg = zoom.querySelector("img");
+  for (const img of document.querySelectorAll(".plot img, .stages img")) {
+    img.addEventListener("click", () => {
+      zimg.src = img.src; zimg.alt = img.alt; zimg.className = img.closest(".stages") ? "photo" : "";
+      zoom.hidden = false;
+    });
+  }
+  zoom.addEventListener("click", () => { zoom.hidden = true; });
+
   document.addEventListener("keydown", e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!zoom.hidden) { if (e.key === "Escape" || e.key === " ") { e.preventDefault(); zoom.hidden = true; } return; }
     if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(current + 1); }
     else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(current - 1); }
     else if (e.key === "Home") { e.preventDefault(); go(0); }
