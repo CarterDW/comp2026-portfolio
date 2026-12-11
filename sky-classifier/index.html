@@ -3,8 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- LAUNCH: delete this line on every page to let search engines list the site -->
-  <meta name="robots" content="noindex">
   <title>Sky-Object Classifier</title>
   <meta name="description" content="What must a simulated sky contain before a network trained on it works on the real sky?">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,7 +70,7 @@
   </header>
 
   <!-- ===================== SCORECARD ===================== -->
-  <section>
+  <section id="answer" class="answer">
     <div class="stat-row">
       <div class="stat"><div class="v">79.5%</div><div class="l">floor: a simple size cut</div></div>
       <div class="stat"><div class="v">77.8%</div><div class="l">simulated training at the start of the final arc</div></div>
@@ -81,6 +79,10 @@
     </div>
     <p class="prose muted">Real-star accuracy, mean of 10 training seeds. On stars found in real SDSS fields, the share called
       "star" rose from 44% to 87%.</p>
+    <div class="callout prose">
+      <p><b>The answer:</b> most of the carefully built telescope optics were decoration. The ingredient that mattered
+        was real star colors, which took real-star accuracy from 78% to 93%, against a 98% ceiling.</p>
+    </div>
   </section>
 
   <!-- ===================== LEDGER ===================== -->
@@ -275,6 +277,11 @@
       detected source: click one to see the patch of sky the network saw, whether it called it a star or a galaxy, and how
       unfamiliar it looked. The 40 strangest sources are one click away.</p></div>
   </section>
+  <nav class="pager" aria-label="Other projects">
+    <a class="prev" href="../defects/"><span>← Project 2</span><b>Defects from phase transitions</b></a>
+    <a class="next" href="../"><span>All projects →</span><b>Portfolio</b></a>
+    <a class="side-link" href="../gravity-golf/"><span>Separate from the three projects</span><b>Side project: gravity golf</b></a>
+  </nav>
 </main>
 
 <footer>

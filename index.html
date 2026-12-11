@@ -3,8 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- LAUNCH: delete this line on every page to let search engines list the site -->
-  <meta name="robots" content="noindex">
   <title>Computational Physics Portfolio</title>
   <meta name="description" content="Three computational physics projects by Carter Williams: solar system formation, defects from phase transitions, and a sky-object classifier.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,12 +15,12 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" href="/">Carter Williams</a>
+    <a class="brand" href="./">Portfolio</a>
     <ul>
       <li><a href="solar-system/">Solar system</a></li>
       <li><a href="defects/">Defects</a></li>
       <li><a href="sky-classifier/">Sky classifier</a></li>
-      <li><a href="gravity-golf/">Gravity golf</a></li>
+      <li class="nav-side"><a href="gravity-golf/">Side project: gravity golf</a></li>
       <li><a href="/">About me</a></li>
     </ul>
   </div>
@@ -31,7 +29,7 @@
 <main class="wide">
 
   <header class="page-hero">
-    <div class="kicker">PHYS 7321 Computational Physics · Northeastern · Fall 2026</div>
+    <div class="kicker">Carter Williams · PHYS 7321 Computational Physics · Northeastern · Fall 2026</div>
     <h1>What does the simulation need?</h1>
     <p class="lede">
       Each of these three projects starts from a simple model and adds physics only when that
@@ -58,36 +56,37 @@
   </section>
 
   <section>
-    <h2>Projects</h2>
+    <h2>The three projects</h2>
 
     <a class="project" href="solar-system/">
-      <img src="assets/thumb-solar.jpg" alt="Fragments radiating from a super-catastrophic collision in the N-body code">
+      <img src="assets/thumb-solar.jpg" alt="A purple gas disk around a young star, with a dark gap carved by a banded giant planet">
       <div>
-        <div class="meta"><span class="chip running">results due Dec 4</span><span class="chip">class talk Dec 8</span></div>
+        <div class="meta"><span class="pnum">Project 1</span><span class="chip done">done</span><span class="chip">class talk, Dec 8</span></div>
         <h3>Solar system formation</h3>
         <div class="q">Which physics must go into a simulation before the solar systems it makes look physically reasonable?</div>
-        <p>The project runs from a collapsing gas cloud through a protostar, a disk, pebbles and planetesimals to
-           terrestrial planets. It uses our own N-body, SPH and disk codes, adding fragmentation and general relativity
-           at the end. Thirteen ingredients so far, and one open problem: no run puts enough mass inside 1.5 AU.</p>
+        <p>From a collapsing gas cloud through a protostar, a disk, pebbles and planetesimals to terrestrial planets,
+           with our own N-body, SPH and disk codes, then fragmentation and general relativity. The answer: a giant planet,
+           a swarm of small bodies, and enough mass in the inner disk. Fragmentation is decoration, and even the full
+           model leaves the orbits 13× too excited and Mars ten times too big.</p>
       </div>
     </a>
 
     <a class="project" href="defects/">
-      <img src="assets/thumb-defects.jpg" alt="XY spin field coloured by angle with vortices marked">
+      <img src="assets/thumb-defects.jpg" alt="Four cells of the defect atlas: domain walls in blue and gold, and vortex fields with the vortices marked">
       <div>
-        <div class="meta"><span class="chip done">done</span></div>
+        <div class="meta"><span class="pnum">Project 2</span><span class="chip done">done</span></div>
         <h3>Defects from cosmological phase transitions</h3>
         <div class="q">What does a phase transition leave behind, and which knob decides it?</div>
         <p>Domain walls, vortices and cosmic strings, on a lattice and as relativistic fields. The Kibble–Zurek exponent
            comes out at 0.316 ± 0.019, exactly as predicted; the dynamics afterwards sets the growth law; and walls in an
-           expanding universe would dominate it within hours. All of it in one defect atlas.</p>
+           expanding universe would dominate the universe within hours of the Big Bang. All of it in one defect atlas.</p>
       </div>
     </a>
 
     <a class="project" href="sky-classifier/">
       <img src="assets/thumb-classifier.jpg" alt="SDSS galaxy cutouts">
       <div>
-        <div class="meta"><span class="chip done">done</span></div>
+        <div class="meta"><span class="pnum">Project 3</span><span class="chip done">done</span></div>
         <h3>Sky-object classifier</h3>
         <div class="q">What must a simulated sky contain before a network trained on it works on the real sky?</div>
         <p>A CNN that learns stars, galaxies and artifacts from a forward model of the SDSS telescope, then gets tested
@@ -97,11 +96,15 @@
       </div>
     </a>
 
+  </section>
+
+  <section class="side-block">
     <h3 class="subhead">Side project</h3>
-    <a class="project" href="gravity-golf/">
+    <p class="side-note">Built for fun alongside the course work, and not one of the three projects above.</p>
+    <a class="project side" href="gravity-golf/">
       <img src="assets/thumb-golf.jpg" alt="A rendered gravity golf course with looping shots around four planets">
       <div>
-        <div class="meta"><span class="chip done">done</span><span class="chip">reinforcement learning</span></div>
+        <div class="meta"><span class="pnum side">Side project</span><span class="chip">reinforcement learning</span><span class="chip">playable</span></div>
         <h3>Gravity golf</h3>
         <div class="q">Can an agent learn to slingshot?</div>
         <p>One launch, a few planets, and a hole. A policy network that sees each new course once sinks 98% of 1–2 planet

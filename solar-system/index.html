@@ -3,8 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- LAUNCH: delete this line on every page to let search engines list the site -->
-  <meta name="robots" content="noindex">
   <title>Solar System Formation</title>
   <meta name="description" content="Which physics must go into a simulation before the solar systems it makes look physically reasonable?">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,10 +17,11 @@
   <div class="nav-inner">
     <a class="brand" href="../">Portfolio</a>
     <ul>
+      <li><a href="#answer">The answer</a></li>
       <li><a href="#pictures">Pictures</a></li>
       <li><a href="#ledger">Ledger</a></li>
       <li><a href="#final-arc">Final arc</a></li>
-      <li><a href="#open-problem">Open problem</a></li>
+      <li><a href="#still-wrong">Still wrong</a></li>
     </ul>
   </div>
 </nav>
@@ -44,6 +43,21 @@
       <a class="btn" href="talk.html">Talk view</a>
     </div>
   </header>
+
+  <!-- ===================== ANSWER ===================== -->
+  <section id="answer" class="answer">
+    <div class="stat-row">
+      <div class="stat"><div class="v">42.94″</div><div class="l">per century added to Mercury's perihelion by GR (theory: 42.98″)</div></div>
+      <div class="stat"><div class="v">0.07 → 1.37</div><div class="l">Earth masses inside 1.5 AU, before and after giving the inner disk the Solar System's mass</div></div>
+      <div class="stat"><div class="v">17 of 18</div><div class="l">finished systems still lose planets over the next 100 Myr</div></div>
+      <div class="stat"><div class="v">~3 Myr</div><div class="l">until an Earth placed 15 m off is 150,000 km off: the limit of prediction</div></div>
+    </div>
+    <div class="callout prose">
+      <p><b>The answer:</b> a solar system needs a giant planet, a swarm of small bodies, and enough mass in the
+        inner disk. Collisional fragmentation, for this scorecard, is decoration. Even with all of it, the orbits stay
+        about 13× too excited and Mars comes out ten times too big.</p>
+    </div>
+  </section>
 
   <!-- ===================== PICTURES ===================== -->
   <section id="pictures">
@@ -132,7 +146,7 @@
   <section id="ledger">
     <h2>The ledger</h2>
     <p class="prose">Each card is one ingredient and the failure that forced it in. Highlighted cards are from the
-      final arc. Together they are the answer to the project's question as it stands.</p>
+      final arc. Together they answer the project's question.</p>
 
     <div class="ledger">
       <div class="row"><div class="rung"><span>Rung 1</span></div><div class="ing">Symplectic integrator (leapfrog)</div>
@@ -159,6 +173,8 @@
         <div class="fail">The passive disk puts the silicate line at 0.08 AU. <b>Infall heating pushes it past 1 AU, but only for the first ~0.1 Myr.</b></div></div>
       <div class="row new"><div class="rung"><span>Final arc · step 4</span><span class="chip done">done</span></div><div class="ing">Collisional fragmentation</div>
         <div class="fail">Perfect mergers overstate growth: <b>many Rung 6 "mergers" fall in the hit-and-run regime.</b></div></div>
+      <div class="row new"><div class="rung"><span>Final arc · step 5</span><span class="chip done">done</span></div><div class="ing">The Solar System's mass in the inner disk</div>
+        <div class="fail">Without it: <b>almost nothing inside 1.5 AU (0.07 M⊕).</b> With it, the dynamics keep 1.37 M⊕ of 1.87.</div></div>
       <div class="row new"><div class="rung"><span>Final arc · step 6</span><span class="chip done">done</span></div><div class="ing">General relativity</div>
         <div class="fail">Without it: <b>Mercury's perihelion is short by 43″ per century.</b></div></div>
       <div class="row new"><div class="rung"><span>Final arc · step 2</span><span class="chip next">deferred</span></div><div class="ing">Rock sublimation at the silicate line</div>
@@ -273,20 +289,27 @@
     </figure>
   </section>
 
-  <!-- ===================== OPEN PROBLEM ===================== -->
-  <section id="open-problem">
-    <h2>The open problem</h2>
-    <div class="callout prose">
-      <p><b>No ingredient puts enough mass inside 1.5 AU by itself.</b> In the Rung 6 runs the largest planets sit at
-        1.7–2.8 AU, where the Solar System has Mars and the asteroid belt. The hot disk was the physics attempt, and it
-        ends too soon to help. The mass-matched control answers the question: <b>with the Solar System's mass placed
-        inside 1.5 AU, the dynamics keep most of it</b> (1.1–1.4 Mearth of 1.87). So the disk was the main thing wrong.
-        What the dynamics still get wrong is the excitation (AMD ~13× too high) and Mars, which grows to an Earth mass
-        instead of a tenth of one.</p>
-    </div>
+  <!-- ===================== STILL WRONG ===================== -->
+  <section id="still-wrong">
+    <h2>What the model still gets wrong</h2>
+    <p class="prose">The inner-disk mass turned out to be the disk's fault, not the dynamics'. In the Rung 6 runs the
+      largest planets sat at 1.7–2.8 AU, where the Solar System has Mars and the asteroid belt. The hot disk (step 1) was
+      the physics attempt to fix that, and it ends too soon to help. Given the Solar System's mass inside 1.5 AU by hand,
+      the dynamics keep most of it (1.1–1.4 M⊕ of 1.87). What we still can't get:</p>
+    <ul class="prose">
+      <li><b>A small Mars:</b> the Mars zone holds about 1.1 M⊕ instead of 0.1.</li>
+      <li><b>Orbits as calm as ours:</b> the full model's AMD is about 13× the Solar System's.</li>
+      <li><b>Enough rock in the inner disk on its own:</b> we had to put it there by hand.</li>
+      <li><b>Systems that stay put:</b> 17 of 18 keep losing planets for 100 Myr after formation.</li>
+      <li><b>The published chaos timescale:</b> Laskar's 5 Myr Lyapunov time doesn't appear within 50 Myr.</li>
+    </ul>
   </section>
 
 
+  <nav class="pager" aria-label="Other projects">
+    <a class="prev" href="../"><span>← All projects</span><b>Portfolio</b></a>
+    <a class="next" href="../defects/"><span>Project 2 →</span><b>Defects from phase transitions</b></a>
+  </nav>
 </main>
 
 <footer>
